@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Регистрация - Sound Studio{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="form-container">
+            <h2 class="text-center mb-4">Регистрация</h2>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="id_username" class="form-label">Имя пользователя</label>
+                    <input type="text" name="username" class="form-control" id="id_username" 
+                           required maxlength="150">
+                    <div class="form-text">
+                        Обязательное поле. Не более 150 символов. Только буквы, цифры и @/./+/-/_.
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="id_password1" class="form-label">Пароль</label>
+                    <input type="password" name="password1" class="form-control" id="id_password1" required>
+                    <div class="form-text">
+                        <ul class="small">
+                            <li>Пароль не должен быть слишком похож на другую вашу личную информацию.</li>
+                            <li>Ваш пароль должен содержать как минимум 8 символов.</li>
+                            <li>Пароль не может состоять только из цифр.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="id_password2" class="form-label">Подтверждение пароля</label>
+                    <input type="password" name="password2" class="form-control" id="id_password2" required>
+                    <div class="form-text">
+                        Для подтверждения введите, пожалуйста, пароль ещё раз.
+                    </div>
+                </div>
+                
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-success btn-lg">Зарегистрироваться</button>
+                </div>
+                
+                <div class="text-center">
+                    <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войдите</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Вход - Sound Studio{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="form-container">
+            <h2 class="text-center mb-4">Вход в систему</h2>
+            
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    Неправильное имя пользователя или пароль. Попробуйте снова.
+                </div>
+            {% endif %}
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="id_username" class="form-label">Имя пользователя</label>
+                    <input type="text" name="username" class="form-control" id="id_username" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="id_password" class="form-label">Пароль</label>
+                    <input type="password" name="password" class="form-control" id="id_password" required>
+                </div>
+                
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg">Войти</button>
+                </div>
+                
+                <div class="text-center">
+                    <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрируйтесь</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

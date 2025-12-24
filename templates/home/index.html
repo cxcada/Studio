@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная - Sound Studio{% endblock %}
+
+{% block content %}
+    <!-- Герой-секция -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 mb-4">Добро пожаловать в портфолио студии TTRec</h1>
+            <p class="lead mb-4">Профессиональная запись, сведение и мастеринг ваших треков</p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="btn btn-light btn-lg me-2">Начать работу</a>
+                <a href="{% url 'portfolio:list' %}" class="btn btn-outline-light btn-lg">Послушать работы</a>
+            {% else %}
+                <a href="{% url 'portfolio:list' %}" class="btn btn-light btn-lg">К портфолио</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Последние работы -->
+    <section class="latest-works mb-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Последние работы</h2>
+            
+            {% if latest_works %}
+                <div class="row">
+                    {% for work in latest_works %}
+                        <div class="col-md-4 mb-4">
+                            <div class="card work-card h-100">
+                                {% if work.image %}
+                                    <img src="{{ work.image.url }}" class="card-img-top work-image" alt="{{ work.title }}">
+                                {% else %}
+                                    <img src="{% static 'images/default-work.jpg' %}" class="card-img-top work-image" alt="Default image">
+                                {% endif %}
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ work.title }}</h5>
+                                    <p class="card-text">{{ work.description|truncatewords:20 }}</p>
+                                    <audio controls class="audio-player">
+                                        <source src="{{ work.audio_file.url }}" type="audio/mpeg">
+                                        Ваш браузер не поддерживает аудио элемент.
+                                    </audio>
+                                </div>
+                                <div class="card-footer text-muted">
+                                    <small>Загружено: {{ work.uploaded_at|date:"d.m.Y" }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center mt-3">
+                    <a href="{% url 'portfolio:list' %}" class="btn btn-primary">Смотреть все работы</a>
+                </div>
+            {% else %}
+                <div class="alert alert-info text-center">
+                    Пока нет загруженных работ. Зайдите позже!
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+<section class="services py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Наши услуги</h2>
+        <div class="row">
+            {% for service in services %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <i class="bi {{ service.icon }} display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">{{ service.title }}</h5>
+                        <p class="card-text text-muted">{{ service.description|linebreaksbr }}</p>
+                        <h4 class="text-primary">{{ service.price }} ₽</h4>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="application-form py-5" id="apply">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow p-4">
+                    <h2 class="text-center mb-4">Оставить заявку</h2>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Ваше имя</label>
+                            <input type="text" name="name" class="form-control" required placeholder="Иван Иванов">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Телефон</label>
+                            <input type="tel" name="phone" class="form-control" required placeholder="+7 (___) ___-__-__">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Выберите услугу</label>
+                            <select name="service" class="form-select">
+                                <option value="">Просто консультация</option>
+                                {% for service in services %}
+                                <option value="{{ service.id }}">{{ service.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Комментарий</label>
+                            <textarea name="message" class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
